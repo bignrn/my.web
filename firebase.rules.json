@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /test-collection/{document=**} {
+      allow read, write: if true;
+
+      match /dice-topic {
+        allow read, write: if true;
+      }
+      match /dice-topic-keyword {
+        allow read: if true;
+        allow write: if true;
+      }
+      match /user-list {
+        allow read, write: if true;
+      }
+    }
+    match /main-hosting/{document=**} {
+      allow read, write: if true;
+
+      match /dice-topic {
+        allow read, write: if true;
+      }
+      match /dice-topic-keyword {
+        allow read: if true;
+        allow write: if true;
+      }
+      match /user-list {
+        allow read, write: if true;
+      }
+    }
+  }
+}
