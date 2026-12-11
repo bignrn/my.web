@@ -2,10 +2,8 @@ import { defineStore, storeToRefs } from "pinia";
 import {
   addDoc,
   setDoc,
-  updateDoc,
   arrayRemove,
   arrayUnion,
-  getDoc,
   getDocs,
   onSnapshot,
   query,

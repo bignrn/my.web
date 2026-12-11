@@ -1,4 +1,4 @@
-import { getFirestore, collection, doc, getDoc, onSnapshot } from "firebase/firestore";
+import { getFirestore, collection, doc } from "firebase/firestore";
 import { ROOT_COLLECTION_NAME, APP_DOC_ID } from "@/config";
 
 // common
