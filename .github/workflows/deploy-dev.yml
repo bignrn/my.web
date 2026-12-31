@@ -1,0 +1,16 @@
+name: Deploy Development
+
+on:
+  push:
+    branches:
+      - feature/github-actions
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hello World
+        run: echo "Hello GitHub Actions!"
+      - name: Test
+        run: echo "Practice!"
