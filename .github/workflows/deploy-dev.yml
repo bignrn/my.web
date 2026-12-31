@@ -28,8 +28,13 @@ jobs:
       - name: Build application
         run: npm run build
 
-      - name: Check build output
-        run: ls -la dist
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          retention-days: 1
+          if-no-files-found: error
 
   auth:
     needs: build
@@ -43,6 +48,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+      - name: Check build output
+        run: ls -la dist
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v3
